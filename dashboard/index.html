@@ -210,10 +210,10 @@
                                 </li>
                             
                                                             <li>
-                                    <a aria-label="Login" href="../client/payment/"><i class="fas fa-user"></i></a>
+                                    <a aria-label="Login" href="../session/portal/"><i class="fas fa-user"></i></a>
                                 </li>
                                                         <li>
-                                <a aria-label="Appointment List" href="../client/payment"><i
+                                <a aria-label="Appointment List" href="../session/portal"><i
                                         class="fas fa-shopping-cart position-relative"></i><span
                                         class="badge bg-danger position-absolute shopping-cart"></span></a>
                             </li>
@@ -294,7 +294,7 @@
       </div>
       <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
         <span class="dash-chip"><i class="fas fa-circle" style="font-size:6px"></i> CLIENT ACCOUNT</span>
-        <a href="../client/payment/" id="dashLogout" style="display:none;margin-left:10px;color:#bfc9d1;font-size:13px;font-weight:700;text-decoration:none"><i class="fas fa-right-from-bracket me-1"></i> Log out</a>
+        <a href="../session/portal/" id="dashLogout" style="display:none;margin-left:10px;color:#bfc9d1;font-size:13px;font-weight:700;text-decoration:none"><i class="fas fa-right-from-bracket me-1"></i> Log out</a>
       </div>
     </div>
   </div>
@@ -524,7 +524,7 @@
       lo.addEventListener('click', function (e) {
         e.preventDefault();
         try { localStorage.removeItem('lawment_client_name'); localStorage.removeItem('lawment_client_email'); } catch (x) {}
-        window.location.href = '../client/payment/';
+        window.location.href = '../session/portal/';
       });
     }
   } catch (x) {}
