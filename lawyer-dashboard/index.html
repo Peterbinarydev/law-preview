@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <!-- Meta Tags -->
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <meta name="csrf-token" content="kZxiktROZ53AoAugqtWStO38UXEuAsTnrfd9jzUT">
+
+    
+    <!-- Title -->
+        <title>Lawyer Dashboard || LawMent</title>
+        <meta name="description" content="Dashboard || LawMent">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../uploads/website-images/favicon.png">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Stylesheets -->
+<link rel="stylesheet" href="../backend/css/bootstrap.min.css">
+<link rel="stylesheet" href="../client/css/nice-select.css">
+<link rel="stylesheet" href="../client/fontawesome-free/css/all.min.css">
+<link rel="stylesheet" href="../client/css/animate.min.css">
+<link rel="stylesheet" href="../client/css/magnific-popup.css">
+<link rel="stylesheet" href="../client/css/jquery-ui.min.css">
+<link rel="stylesheet" href="../client/css/owl.carousel.min.css">
+<link rel="stylesheet" href="../client/css/swiper-bundle.css">
+<link rel="stylesheet" href="../client/css/slick.css">
+<link rel="stylesheet" href="../client/css/datatable.min.css">
+<link rel="stylesheet" href="../client/css/select2.min.css">
+<link rel="stylesheet" href="../client/css/spacing.css">
+<link rel="stylesheet" href="../client/css/bootstrap-datepicker.min.css">
+<link rel="stylesheet" href="../client/css/cookie-consent.css">
+<link rel="stylesheet" href="../client/css/prescription.css?v=4.0.0">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+
+
+<link rel="stylesheet" href="../client/css/style.css?v=4.0.0">
+<link rel="stylesheet" href="../client/css/responsive.css?v=4.0.0">
+
+
+<link rel="stylesheet" href="../global/toastr/toastr.min.css">
+<link rel="stylesheet" href="../client/css/jquery-ui.css">
+
+<style>
+    :root {
+        --colorPrimary: #c8b47e !important;
+        --colorSecondary: #f1634c !important;
+    }
+
+            .scroll-top {
+            bottom: 26px;
+        }
+    </style>
+        
+    
+    
+        
+</head>
+<body>
+
+<style>
+.dash-wrap{padding:110px 0 80px;background:#f7f7f5}
+.dash-hero{background:var(--colorBlack);color:#fff;padding:38px 0 84px;margin-top:-110px;padding-top:148px}
+.dash-hero h1{color:#fff;font-size:34px;font-weight:800;margin:0 0 6px}
+.dash-hero p{color:#bfc9d1;margin:0}
+.dash-avatar{width:64px;height:64px;border-radius:50%;background:var(--colorPrimary);color:#0a2334;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px;flex:0 0 64px}
+.dash-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(200,180,126,.15);color:var(--colorPrimary);
+  border:1px solid rgba(200,180,126,.4);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:700;letter-spacing:.4px}
+.dash-tabs{background:#fff;border-radius:14px;padding:8px;display:flex;gap:6px;box-shadow:0 8px 30px rgba(10,35,52,.08);margin-top:-52px;position:relative;z-index:2;flex-wrap:wrap}
+.dash-tabs button{border:0;background:transparent;padding:11px 20px;border-radius:9px;font-weight:700;font-size:14px;color:#4b4b4b;transition:.2s}
+.dash-tabs button.active{background:var(--colorPrimary);color:#fff}
+.dash-tabs button:hover:not(.active){background:#f2efe6}
+.d-card{background:#fff;border-radius:14px;padding:26px;box-shadow:0 6px 24px rgba(10,35,52,.06);height:100%;border:1px solid #eeece4}
+.d-card h3{font-size:17px;font-weight:800;margin:0 0 18px;color:var(--colorBlack)}
+.d-stat{padding:24px;border-radius:14px;background:#fff;border:1px solid #eeece4;box-shadow:0 6px 24px rgba(10,35,52,.06);
+  display:flex;gap:16px;align-items:center;height:100%}
+.d-stat .ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:0 0 48px}
+.d-stat .num{font-size:26px;font-weight:800;color:var(--colorBlack);line-height:1.1}
+.d-stat .lbl{font-size:13px;color:#777;font-weight:600}
+.i-gold{background:rgba(200,180,126,.16);color:#a9924f}
+.i-blue{background:rgba(64,67,106,.12);color:#40436a}
+.i-green{background:rgba(46,160,67,.12);color:#2ea043}
+.i-red{background:rgba(241,99,76,.12);color:var(--colorSecondary)}
+.d-table{width:100%;border-collapse:collapse}
+.d-table th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#8a8a8a;font-weight:700;padding:0 0 12px;text-align:left;border-bottom:1px solid #eeece4}
+.d-table td{padding:14px 0;border-bottom:1px solid #f2f0e9;font-size:14px;color:#343434;vertical-align:middle}
+.d-table tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:4px 11px;border-radius:100px;font-size:11px;font-weight:800;letter-spacing:.3px}
+.p-pend{background:#fff4d6;color:#9a7212}
+.p-conf{background:#e3f6e7;color:#1f7a33}
+.p-done{background:#eef0f5;color:#40436a}
+.p-canc{background:#fde8e5;color:#b8402c}
+.d-appt{display:flex;gap:16px;padding:16px;border:1px solid #eeece4;border-radius:12px;margin-bottom:12px;align-items:center;transition:.2s}
+.d-appt:hover{border-color:var(--colorPrimary);box-shadow:0 6px 18px rgba(200,180,126,.18)}
+.d-date{flex:0 0 56px;text-align:center;background:#faf8f2;border-radius:10px;padding:8px 0;border:1px solid #eeece4}
+.d-date .m{font-size:10px;letter-spacing:.8px;font-weight:800;color:#a9924f;text-transform:uppercase}
+.d-date .d{font-size:20px;font-weight:800;color:var(--colorBlack);line-height:1}
+.d-appt .who{font-weight:800;font-size:15px;color:var(--colorBlack);margin-bottom:3px}
+.d-appt .meta{font-size:13px;color:#7a7a7a}
+.d-msg{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid #f2f0e9}
+.d-msg:last-child{border-bottom:0}
+.d-msg .av{width:40px;height:40px;border-radius:50%;background:#eeece4;color:#40436a;display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 40px;font-size:14px}
+.d-msg .n{font-weight:800;font-size:14px;color:var(--colorBlack)}
+.d-msg .t{font-size:13px;color:#7a7a7a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-msg .tm{font-size:11px;color:#a5a5a5;margin-left:auto;white-space:nowrap}
+.bar-track{height:8px;background:#eeece4;border-radius:100px;overflow:hidden}
+.bar-fill{height:100%;background:var(--colorPrimary);border-radius:100px}
+.d-empty{text-align:center;padding:34px 10px;color:#9a9a9a}
+.d-empty i{font-size:30px;color:#d8d2c0;margin-bottom:12px;display:block}
+.panel{display:none}
+.panel.active{display:block}
+@media(max-width:767px){.dash-hero h1{font-size:26px}.dash-tabs{margin-top:-46px}.dash-tabs button{padding:9px 14px;font-size:13px}}
+</style>
+
+<!--Header-Area Start-->
+<!--Header-Area Start-->
+    <div class="header-area">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-xxl-2 col-lg-3 col-12">
+                    <div class="header-social">
+                        <ul>
+                            <li>
+                                <div class="social-bar">
+                                    <ul>
+                                                                                    <li><a target="_blank" aria-label="https://www.instagram.com"
+                                                    href="https://www.instagram.com">
+                                                    <i class="fab fa-instagram"></i>
+                                                </a>
+                                            </li>
+                                                                                    <li><a target="_blank" aria-label="https://www.facebook.com"
+                                                    href="https://www.facebook.com">
+                                                    <i class="fab fa-facebook-f"></i>
+                                                </a>
+                                            </li>
+                                                                                    <li><a target="_blank" aria-label="https://www.linkedin.com"
+                                                    href="https://www.linkedin.com">
+                                                    <i class="fab fa-linkedin-in"></i>
+                                                </a>
+                                            </li>
+                                                                                    <li><a target="_blank" aria-label="https://www.twitter.com"
+                                                    href="https://www.twitter.com">
+                                                    <i class="fab fa-twitter"></i>
+                                                </a>
+                                            </li>
+                                                                            </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-xxl-10 col-lg-9 col-12">
+                    <div class="header-info">
+                        <ul>
+                                                            <li>
+                                    <i class="far fa-envelope"></i>
+                                    <span><a href="mailto:Teamsupport@gmail.com">Teamsupport@gmail.com</a></span>
+                                </li>
+                                                                                        <li>
+                                    <i class="fas fa-phone"></i>
+                                    <span>+12342729503</span>
+                                </li>
+                                                                                        <li>
+                                    <form id="setLanguageHeader" action="./set-language" method="get">
+                                        <select class="select_js" name="code">
+                                                                                            <option value="en"
+                                                    selected>
+                                                    English
+                                                </option>
+                                                                                            <option value="ar"
+                                                    >
+                                                    Arabic
+                                                </option>
+                                                                                    </select>
+                                    </form>
+                                </li>
+                                                                                        <li>
+                                    <form id="setCurrencyHeader" action="./set-currency" method="get">
+                                        <select class="select_js" name="currency">
+                                                                                            <option value="USD"
+                                                    selected>
+                                                    $-USD
+                                                </option>
+                                                                                            <option value="NGN"
+                                                    >
+                                                    ₦-Naira
+                                                </option>
+                                                                                            <option value="INR"
+                                                    >
+                                                    ₹-Rupee
+                                                </option>
+                                                                                            <option value="PHP"
+                                                    >
+                                                    ₱-Peso
+                                                </option>
+                                                                                            <option value="CAD"
+                                                    >
+                                                    $-CAD
+                                                </option>
+                                                                                            <option value="BDT"
+                                                    >
+                                                    ৳-Taka
+                                                </option>
+                                                                                    </select>
+                                    </form>
+                                </li>
+                            
+                                                            <li>
+                                    <a aria-label="Login" href="../client/payment/"><i class="fas fa-user"></i></a>
+                                </li>
+                                                        <li>
+                                <a aria-label="Appointment List" href="../client/payment"><i
+                                        class="fas fa-shopping-cart position-relative"></i><span
+                                        class="badge bg-danger position-absolute shopping-cart"></span></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Header-Area End-->
+<!--Header-Area End-->
+
+<!--Menu Start-->
+    <div id="strickymenu" class="menu-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <div class="logo flex">
+                        <a aria-label="Remedy Law" href="../"><img
+                                src="../uploads/website-images/logo.webp" alt="Remedy Law" loading="lazy"></a>
+                    </div>
+                </div>
+                <div class="col-md-9 col-6">
+                    <div class="main-menu">
+                        <ul class="nav-menu">
+                                                                                                                                    <li class=""><a
+                                                                                        href="../">Home</a>
+                                                                            </li>
+                                                                                                        <li class=""><a
+                                                                                        href="../lawyers">Lawyers</a>
+                                                                            </li>
+                                                                                                        <li class=""><a
+                                                                                        href="../blog">Blog</a>
+                                                                            </li>
+                                                                                                        <li class=""><a
+                                                                                        href="../about-us">About Us</a>
+                                                                            </li>
+                                                                                                        <li class=" menu-item-has-children "><a
+                                                                                        href="javascript:;">Pages</a>
+                                                                                    <ul class="sub-menu">
+                                                                                                    <li><a                                                             href="../department">Department</a>
+                                                    </li>
+                                                                                                    <li><a                                                             href="../service">Service</a>
+                                                    </li>
+                                                                                                    <li><a                                                             href="../testimonial">Testimonial</a>
+                                                    </li>
+                                                                                            </ul>
+                                                                            </li>
+                                                                                                        <li class=""><a
+                                                                                        href="../contact-us">Contact Us</a>
+                                                                            </li>
+                                                                <li class="special-button"><a href="javascript:;" aria-label="Appointment"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#appointment_modal">Appointment</a></li>
+                                                    </ul>
+                    </div>
+
+                    <!--Mobile Menu Icon Start-->
+                    <div class="mobile-menuicon">
+                        <span class="menu-bar" onclick="openNav()"><i class="fas fa-bars" aria-hidden="true"></i></span>
+                    </div>
+                    <!--Mobile Menu Icon End-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Menu End-->
+
+<div class="dash-hero" style="margin-top:0;padding-top:48px;padding-bottom:96px">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8 d-flex align-items-center" style="gap:18px">
+        <div class="dash-avatar" id="dashAvatar">SA</div>
+        <div>
+          <h1 id="dashGreeting">Welcome back, Sarah Adams</h1>
+          <p>You have <strong style="color:var(--colorPrimary)">5 pending consultation requests</strong> today.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <span class="dash-chip"><i class="fas fa-circle" style="font-size:6px"></i> LAWYER ACCOUNT</span>
+        <a href="../client/payment/" id="dashLogout" style="display:none;margin-left:10px;color:#bfc9d1;font-size:13px;font-weight:700;text-decoration:none"><i class="fas fa-right-from-bracket me-1"></i> Log out</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="margin-top:-96px;position:relative;z-index:3">
+  <div class="dash-tabs">
+    <button class="active" data-panel="overview"><i class="fas fa-gauge-high me-1"></i> Overview</button>
+    <button data-panel="appointments"><i class="far fa-calendar-check me-1"></i> Appointments</button>
+    <button data-panel="clients"><i class="fas fa-users me-1"></i> My Clients</button>
+    <button data-panel="messages"><i class="far fa-comment-dots me-1"></i> Messages</button>
+    <button data-panel="payments"><i class="fas fa-receipt me-1"></i> Earnings</button>
+    <button data-panel="profile"><i class="far fa-user me-1"></i> Profile</button>
+  </div>
+</div>
+
+<div class="dash-wrap" style="background:#f7f7f5;padding-top:34px">
+  <div class="container">
+
+    <!-- OVERVIEW -->
+    <div class="panel active" id="panel-overview">
+      <div class="row g-3 mb-3">
+        <div class="col-md-6 col-xl-3">
+          <div class="d-stat"><div class="ico i-gold"><i class="far fa-calendar-check"></i></div>
+            <div><div class="num">5</div><div class="lbl">Pending requests</div></div></div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="d-stat"><div class="ico i-blue"><i class="fas fa-gavel"></i></div>
+            <div><div class="num">14</div><div class="lbl">Active clients</div></div></div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="d-stat"><div class="ico i-green"><i class="fas fa-check-double"></i></div>
+            <div><div class="num">$4,850</div><div class="lbl">This month earnings</div></div></div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="d-stat"><div class="ico i-red"><i class="far fa-comment-dots"></i></div>
+            <div><div class="num">9</div><div class="lbl">Unread messages</div></div></div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-7">
+          <div class="d-card">
+            <h3>Today's schedule</h3>
+            <div class="d-appt"><div class="d-date"><div class="m">Dec</div><div class="d">04</div></div>
+              <div class="flex-grow-1"><div class="who">Sarah Adams</div><div class="meta">Family Law · Video consultation · 10:30 AM</div></div>
+              <span class="pill p-conf">CONFIRMED</span></div>
+            <div class="d-appt"><div class="d-date"><div class="m">Dec</div><div class="d">09</div></div>
+              <div class="flex-grow-1"><div class="who">John M. Brown</div><div class="meta">Corporate Law · In office · 2:00 PM</div></div>
+              <span class="pill p-pend">PENDING</span></div>
+            <div class="d-appt"><div class="d-date"><div class="m">Dec</div><div class="d">18</div></div>
+              <div class="flex-grow-1"><div class="who">Emily Johnson</div><div class="meta">Family Law · Phone call · 9:00 AM</div></div>
+              <span class="pill p-conf">CONFIRMED</span></div>
+            <a href="../lawyers/" class="btn btn-sm mt-2" style="background:var(--colorPrimary);color:#fff;border-radius:8px;font-weight:700;padding:9px 20px">Set availability</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="d-card">
+            <h3>Recent messages</h3>
+            <div class="d-msg"><div class="av">SA</div><div class="flex-grow-1" style="min-width:0"><div class="n">Sarah Adams</div><div class="t">I've reviewed the custody documents you sent…</div></div><div class="tm">2h</div></div>
+            <div class="d-msg"><div class="av">JB</div><div class="flex-grow-1" style="min-width:0"><div class="n">John M. Brown</div><div class="t">The contract amendment is ready for signature.</div></div><div class="tm">1d</div></div>
+            <div class="d-msg"><div class="av">EJ</div><div class="flex-grow-1" style="min-width:0"><div class="n">Emily Johnson</div><div class="t">Can we move Thursday's call to Friday?</div></div><div class="tm">2d</div></div>
+            <div class="d-msg"><div class="av"><i class="fas fa-headset" style="font-size:13px"></i></div><div class="flex-grow-1" style="min-width:0"><div class="n">Support Team</div><div class="t">Your payment receipt for INV-2047 is attached.</div></div><div class="tm">3d</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPOINTMENTS -->
+    <div class="panel" id="panel-appointments">
+      <div class="d-card">
+        <h3>All consultations</h3>
+        <div class="table-responsive">
+        <table class="d-table">
+          <thead><tr><th>Date</th><th>Lawyer</th><th>Service</th><th>Type</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>04 Dec 2025</td><td>Sarah Adams</td><td>Family Law</td><td>Video</td><td><span class="pill p-conf">CONFIRMED</span></td><td><a href="../lawyer-details/sarah-adams/" style="color:#a9924f;font-weight:700">View</a></td></tr>
+            <tr><td>09 Dec 2025</td><td>John M. Brown</td><td>Corporate Law</td><td>In office</td><td><span class="pill p-pend">PENDING</span></td><td><a href="../lawyer-details/john-m-brown/" style="color:#a9924f;font-weight:700">View</a></td></tr>
+            <tr><td>18 Dec 2025</td><td>Emily Johnson</td><td>Family Law</td><td>Phone</td><td><span class="pill p-conf">CONFIRMED</span></td><td><a href="../lawyer-details/emily-johnson/" style="color:#a9924f;font-weight:700">View</a></td></tr>
+            <tr><td>22 Nov 2025</td><td>Nicholas Fox</td><td>Criminal Law</td><td>In office</td><td><span class="pill p-done">COMPLETED</span></td><td><a href="../lawyer-details/nicholas-fox/" style="color:#a9924f;font-weight:700">View</a></td></tr>
+            <tr><td>05 Nov 2025</td><td>Jessica Roberts</td><td>Insurance Law</td><td>Video</td><td><span class="pill p-done">COMPLETED</span></td><td><a href="../lawyer-details/jessica-roberts/" style="color:#a9924f;font-weight:700">View</a></td></tr>
+            <tr><td>14 Oct 2025</td><td>Miguel Silva</td><td>Immigration Law</td><td>Phone</td><td><span class="pill p-canc">CANCELLED</span></td><td><a href="../lawyer-details/miguel-silva/" style="color:#a9924f;font-weight:700">View</a></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div class="panel" id="panel-clients">
+      <div class="d-card">
+        <h3>My clients</h3>
+        <div class="table-responsive">
+        <table class="d-table">
+          <thead><tr><th>Client</th><th>Matter</th><th>Last consult</th><th>Next</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Michael Johnson</td><td>Child custody</td><td>22 Nov 2025</td><td>04 Dec 2025</td><td><span class="pill p-conf">ACTIVE</span></td></tr>
+            <tr><td>Amara Okonkwo</td><td>Divorce settlement</td><td>18 Nov 2025</td><td>09 Dec 2025</td><td><span class="pill p-conf">ACTIVE</span></td></tr>
+            <tr><td>Daniel Reyes</td><td>Prenuptial agreement</td><td>11 Nov 2025</td><td>18 Dec 2025</td><td><span class="pill p-pend">AWAITING</span></td></tr>
+            <tr><td>Priya Nair</td><td>Property division</td><td>02 Nov 2025</td><td>&mdash;</td><td><span class="pill p-done">CLOSED</span></td></tr>
+            <tr><td>Tom Whitfield</td><td>Adoption filing</td><td>28 Oct 2025</td><td>&mdash;</td><td><span class="pill p-done">CLOSED</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="panel" id="panel-messages">
+      <div class="d-card">
+        <h3>Client inbox</h3>
+        <div class="d-msg"><div class="av">SA</div><div class="flex-grow-1" style="min-width:0"><div class="n">Sarah Adams <span class="pill p-pend" style="margin-left:6px">NEW</span></div><div class="t">I've reviewed the custody documents you sent over. We should discuss…</div></div><div class="tm">2h ago</div></div>
+        <div class="d-msg"><div class="av">JB</div><div class="flex-grow-1" style="min-width:0"><div class="n">John M. Brown</div><div class="t">The contract amendment is ready for signature on your end.</div></div><div class="tm">1d ago</div></div>
+        <div class="d-msg"><div class="av">EJ</div><div class="flex-grow-1" style="min-width:0"><div class="n">Emily Johnson</div><div class="t">Can we move Thursday's call to Friday afternoon?</div></div><div class="tm">2d ago</div></div>
+        <div class="d-msg"><div class="av"><i class="fas fa-headset" style="font-size:13px"></i></div><div class="flex-grow-1" style="min-width:0"><div class="n">Support Team</div><div class="t">Your payment receipt for INV-2047 is attached. Reach us any time.</div></div><div class="tm">3d ago</div></div>
+        <div class="d-msg"><div class="av">NF</div><div class="flex-grow-1" style="min-width:0"><div class="n">Nicholas Fox</div><div class="t">Case closed — here's a summary of the outcome for your records.</div></div><div class="tm">1w ago</div></div>
+      </div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="panel" id="panel-payments">
+      <div class="d-card">
+        <h3>Earnings history</h3>
+        <div class="table-responsive">
+        <table class="d-table">
+          <thead><tr><th>Invoice</th><th>Date</th><th>Lawyer</th><th>Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>#INV-2047</td><td>26 Nov 2025</td><td>Sarah Adams</td><td>$250.00</td><td><span class="pill p-conf">PAID</span></td></tr>
+            <tr><td>#INV-2039</td><td>22 Nov 2025</td><td>Nicholas Fox</td><td>$180.00</td><td><span class="pill p-conf">PAID</span></td></tr>
+            <tr><td>#INV-2031</td><td>05 Nov 2025</td><td>Jessica Roberts</td><td>$120.00</td><td><span class="pill p-conf">PAID</span></td></tr>
+            <tr><td>#INV-2024</td><td>14 Oct 2025</td><td>Miguel Silva</td><td>$200.00</td><td><span class="pill p-canc">REFUNDED</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="d-flex justify-content-between mt-3 pt-3" style="border-top:1px solid #eeece4">
+          <span style="font-weight:700;color:#7a7a7a">Total paid</span>
+          <span style="font-weight:800;font-size:20px;color:var(--colorBlack)">$550.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="panel" id="panel-profile">
+      <div class="d-card">
+        <h3>Lawyer profile</h3>
+        <div class="row g-3">
+          <div class="col-md-6"><label style="font-size:12px;font-weight:800;color:#8a8a8a;text-transform:uppercase;letter-spacing:.6px">Full name</label>
+            <input class="form-control" value="Sarah Adams" style="border-radius:9px;border:1px solid #eeece4;padding:12px 14px;margin-top:6px"></div>
+          <div class="col-md-6"><label style="font-size:12px;font-weight:800;color:#8a8a8a;text-transform:uppercase;letter-spacing:.6px">Email</label>
+            <input class="form-control" value="sarah.adams@gmail.com" style="border-radius:9px;border:1px solid #eeece4;padding:12px 14px;margin-top:6px"></div>
+          <div class="col-md-6"><label style="font-size:12px;font-weight:800;color:#8a8a8a;text-transform:uppercase;letter-spacing:.6px">Phone</label>
+            <input class="form-control" value="+1 342 729 503" style="border-radius:9px;border:1px solid #eeece4;padding:12px 14px;margin-top:6px"></div>
+          <div class="col-md-6"><label style="font-size:12px;font-weight:800;color:#8a8a8a;text-transform:uppercase;letter-spacing:.6px">Location</label>
+            <input class="form-control" value="New York, USA" style="border-radius:9px;border:1px solid #eeece4;padding:12px 14px;margin-top:6px"></div>
+        </div>
+
+        <hr style="border-color:#eeece4;margin:26px 0 22px">
+        <h3 style="margin-bottom:16px">Security</h3>
+        <div class="row g-3">
+          <div class="col-md-6"><label style="font-size:12px;font-weight:800;color:#8a8a8a;text-transform:uppercase;letter-spacing:.6px">Password</label>
+            <div class="position-relative" style="margin-top:6px">
+              <input class="form-control" id="pwdField" type="password" value="ABC123DEF" style="border-radius:9px;border:1px solid #eeece4;padding:12px 48px 12px 14px">
+              <button type="button" id="pwdToggle" aria-label="Show password"
+                style="position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#8a8a8a;padding:8px 10px;cursor:pointer">
+                <i class="far fa-eye" id="pwdIcon"></i>
+              </button>
+            </div>
+            <div style="font-size:12px;color:#9a9a9a;margin-top:6px">Use at least 8 characters with letters and numbers.</div>
+          </div>
+          <div class="col-md-6"><label style="font-size:12px;font-weight:800;color:#8a8a8a;text-transform:uppercase;letter-spacing:.6px">Confirm password</label>
+            <input class="form-control" id="pwdConfirm" type="password" value="ABC123DEF" style="border-radius:9px;border:1px solid #eeece4;padding:12px 14px;margin-top:6px"></div>
+        </div>
+        <button class="btn mt-4" style="background:var(--colorPrimary);color:#fff;font-weight:700;border-radius:9px;padding:11px 26px">Save changes</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="../backend/js/bootstrap.bundle.min.js"></script>
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.dash-tabs button');
+  tabs.forEach(function(b){
+    b.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+      var t = document.getElementById('panel-' + b.getAttribute('data-panel'));
+      if (t) t.classList.add('active');
+      window.scrollTo({ top: document.querySelector('.dash-tabs').offsetTop - 100, behavior: 'smooth' });
+    });
+  });
+
+  // greet the account that just logged in, if any
+  try {
+    var cname = localStorage.getItem('lawment_lawyer_name');
+    var cmail = localStorage.getItem('lawment_lawyer_email');
+    var g = document.getElementById('dashGreeting');
+    var av = document.getElementById('dashAvatar');
+    var lo = document.getElementById('dashLogout');
+    if (cname && g) {
+      g.textContent = 'Welcome back, ' + cname;
+      if (av) av.textContent = cname.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase();
+      if (lo) lo.style.display = 'inline-block';
+      var em = document.querySelector('#panel-profile input:nth-of-type(1)');
+    }
+    if (cmail) {
+      var emailInput = document.querySelectorAll('#panel-profile input')[1];
+      if (emailInput) emailInput.value = cmail;
+    }
+    if (lo) {
+      lo.addEventListener('click', function (e) {
+        e.preventDefault();
+        try { localStorage.removeItem('lawment_lawyer_name'); localStorage.removeItem('lawment_lawyer_email'); localStorage.removeItem('lawment_role'); } catch (x) {}
+        window.location.href = '../client/payment/';
+      });
+    }
+  } catch (x) {}
+
+  var toggle = document.getElementById('pwdToggle');
+  if (toggle) {
+    toggle.addEventListener('click', function(){
+      var f = document.getElementById('pwdField');
+      var icon = document.getElementById('pwdIcon');
+      var show = f.type === 'password';
+      f.type = show ? 'text' : 'password';
+      icon.className = show ? 'far fa-eye-slash' : 'far fa-eye';
+      toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  }
+})();
+</script>
+</body>
+</html>

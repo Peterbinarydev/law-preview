@@ -487,7 +487,7 @@
                             <div class="tab-pane fade "
                                 id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
                                 <div class="login-form">
-                                    <form action="../../lawyer/lawyer-login" method="post">
+                                    <form action="../../lawyer-dashboard/" method="post" id="lawyerLoginForm" novalidate>
                                         <input type="hidden" name="_token" value="lWjHw532ddub2tzuxi0G1q9DlILyv8Cf1bLMnzTt" autocomplete="off">                                        <div class="row">
                                             <div class="col-12">
                                                 <label for="lawyer_email">Email</label>
@@ -514,6 +514,7 @@
 
                                                 <button type="submit"
                                                     class="btn btn-primary">Login</button>
+                                                <div id="lawyerLoginError" style="display:none;color:#f1634c;font-weight:600;margin-top:12px;font-size:14px"></div>
                                             </div>
                                         </div>
                                     </form>
@@ -832,12 +833,46 @@
         }
         err.style.display = 'none';
         try {
+            localStorage.setItem('lawment_role', 'client');
+            try { localStorage.removeItem('lawment_lawyer_name'); localStorage.removeItem('lawment_lawyer_email'); } catch (q) {}
             localStorage.setItem('lawment_client_email', email);
             var name = email.split('@')[0].replace(/[._-]+/g, ' ');
             name = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
             localStorage.setItem('lawment_client_name', name);
         } catch (x) {}
         window.location.href = '../../dashboard/';
+    });
+})();
+</script>
+
+<script>
+(function () {
+    var form = document.getElementById('lawyerLoginForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = (form.querySelector('input[name="email"]').value || '').trim();
+        var pass = form.querySelector('input[name="password"]').value || '';
+        var err = document.getElementById('lawyerLoginError');
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            err.textContent = 'Please enter a valid email address.';
+            err.style.display = 'block';
+            return;
+        }
+        if (pass.length < 6) {
+            err.textContent = 'Password must be at least 6 characters.';
+            err.style.display = 'block';
+            return;
+        }
+        err.style.display = 'none';
+        try {
+            localStorage.setItem('lawment_role', 'lawyer');
+            localStorage.setItem('lawment_lawyer_email', email);
+            var name = email.split('@')[0].replace(/[._-]+/g, ' ');
+            name = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+            localStorage.setItem('lawment_lawyer_name', name);
+        } catch (x) {}
+        window.location.href = '../../lawyer-dashboard/';
     });
 })();
 </script>
