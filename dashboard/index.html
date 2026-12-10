@@ -286,14 +286,15 @@
   <div class="container">
     <div class="row align-items-center">
       <div class="col-lg-8 d-flex align-items-center" style="gap:18px">
-        <div class="dash-avatar">MJ</div>
+        <div class="dash-avatar" id="dashAvatar">MJ</div>
         <div>
-          <h1>Welcome back, Michael Johnson</h1>
+          <h1 id="dashGreeting">Welcome back, Michael Johnson</h1>
           <p>You have <strong style="color:var(--colorPrimary)">2 upcoming appointments</strong> this week.</p>
         </div>
       </div>
       <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
         <span class="dash-chip"><i class="fas fa-circle" style="font-size:6px"></i> CLIENT ACCOUNT</span>
+        <a href="../client/payment/" id="dashLogout" style="display:none;margin-left:10px;color:#bfc9d1;font-size:13px;font-weight:700;text-decoration:none"><i class="fas fa-right-from-bracket me-1"></i> Log out</a>
       </div>
     </div>
   </div>
@@ -501,6 +502,32 @@
       window.scrollTo({ top: document.querySelector('.dash-tabs').offsetTop - 100, behavior: 'smooth' });
     });
   });
+
+  // greet the account that just logged in, if any
+  try {
+    var cname = localStorage.getItem('lawment_client_name');
+    var cmail = localStorage.getItem('lawment_client_email');
+    var g = document.getElementById('dashGreeting');
+    var av = document.getElementById('dashAvatar');
+    var lo = document.getElementById('dashLogout');
+    if (cname && g) {
+      g.textContent = 'Welcome back, ' + cname;
+      if (av) av.textContent = cname.trim().split(/\s+/).map(function (w) { return w.charAt(0); }).slice(0, 2).join('').toUpperCase();
+      if (lo) lo.style.display = 'inline-block';
+      var em = document.querySelector('#panel-profile input:nth-of-type(1)');
+    }
+    if (cmail) {
+      var emailInput = document.querySelectorAll('#panel-profile input')[1];
+      if (emailInput) emailInput.value = cmail;
+    }
+    if (lo) {
+      lo.addEventListener('click', function (e) {
+        e.preventDefault();
+        try { localStorage.removeItem('lawment_client_name'); localStorage.removeItem('lawment_client_email'); } catch (x) {}
+        window.location.href = '../client/payment/';
+      });
+    }
+  } catch (x) {}
 
   var toggle = document.getElementById('pwdToggle');
   if (toggle) {

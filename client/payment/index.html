@@ -451,7 +451,7 @@
                             <div class="tab-pane fade  show active " id="pills-home"
                                 role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
                                                                                                                                                                         <div class="login-form">
-                                    <form action="../../client-login" method="post">
+                                    <form action="../../dashboard/" method="post" id="clientLoginForm" novalidate>
                                         <input type="hidden" name="_token" value="lWjHw532ddub2tzuxi0G1q9DlILyv8Cf1bLMnzTt" autocomplete="off">                                        <div class="row">
                                             <div class="col-12">
                                                 <label for="email">Email</label>
@@ -476,6 +476,7 @@
                                                         class="link text-right">Forgot password?</a>
                                                 </div>
                                                 <button type="submit" class="btn btn-primary">Login</button>
+                                                <div id="loginError" style="display:none;color:#f1634c;font-weight:600;margin-top:12px;font-size:14px"></div>
                                             </div>
                                         </div>
                                     </form>
@@ -807,6 +808,39 @@
 
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
+
+<script>
+(function () {
+    var form = document.getElementById('clientLoginForm');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var emailEl = form.querySelector('input[name="email"]');
+        var passEl = form.querySelector('input[name="password"]');
+        var email = (emailEl.value || '').trim();
+        var pass = passEl.value || '';
+        var err = document.getElementById('loginError');
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            err.textContent = 'Please enter a valid email address.';
+            err.style.display = 'block';
+            return;
+        }
+        if (pass.length < 6) {
+            err.textContent = 'Password must be at least 6 characters.';
+            err.style.display = 'block';
+            return;
+        }
+        err.style.display = 'none';
+        try {
+            localStorage.setItem('lawment_client_email', email);
+            var name = email.split('@')[0].replace(/[._-]+/g, ' ');
+            name = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+            localStorage.setItem('lawment_client_name', name);
+        } catch (x) {}
+        window.location.href = '../../dashboard/';
+    });
+})();
+</script>
 </body>
 <script src="//code.jivosite.com/widget/oglK0KdoJR" async></script>
 </html>
