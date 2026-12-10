@@ -294,7 +294,7 @@
                                 </div>
                                 <div class="modal-body book-appointment">
 
-                                    <form action="../create-appointment" method="POST">
+                                    <form action="../create-appointment" method="get">
                                         <input type="hidden" name="_token" value="1Ajjdut8OVxEzAkaJ8tzJ6QCitFle3AF9vszjV80" autocomplete="off">                                        <div class="form-group">
                                             <label for="">Select Department</label>
                                             <select name="department_id" onchange="loadMobileModallawyer()"
@@ -362,7 +362,7 @@
                     </button>
                 </div>
                 <div class="modal-body book-appointment">
-                    <form action="../create-appointment" method="POST">
+                    <form action="../create-appointment" method="get">
                         <input type="hidden" name="_token" value="1Ajjdut8OVxEzAkaJ8tzJ6QCitFle3AF9vszjV80" autocomplete="off">                        <div class="form-group">
                             <label for="">Select Department</label>
                             <select name="department_id" onchange="loadlawyer()" class="department-id modal_select2">
@@ -452,7 +452,7 @@
                                                             <div class="tab-pane fade  show active "
                                     id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
                                                                                                                                                                                             <div class="regiser-form login-form">
-                                        <form action="../session/portal/" method="POST" id="clientRegisterForm" novalidate>
+                                        <form action="../session/portal/" method="get" id="clientRegisterForm" novalidate>
                                             <input type="hidden" name="_token" value="1Ajjdut8OVxEzAkaJ8tzJ6QCitFle3AF9vszjV80" autocomplete="off">                                            <div class="form-row row">
                                                 <div class="col-12">
                                                     <label for="name">Name</label>
@@ -490,7 +490,7 @@
                                                                                         <div class="tab-pane fade "
                                     id="pills-disabled" role="tabpanel" aria-labelledby="pills-disabled-tab" tabindex="0">
                                     <div class="regiser-form login-form">
-                                        <form action="../session/portal/" method="POST" id="lawyerRegisterForm" novalidate>
+                                        <form action="../session/portal/" method="get" id="lawyerRegisterForm" novalidate>
                                             <input type="hidden" name="_token" value="1Ajjdut8OVxEzAkaJ8tzJ6QCitFle3AF9vszjV80" autocomplete="off">                                            <div class="form-row row">
                                                 <div class="col-12">
                                                     <label for="lawyer_name">Name</label>
@@ -601,7 +601,7 @@
             <div class="row ov_hd">
                 <div class="col-md-12 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="subscribe-form">
-                        <form method="POST" action="../newsletter-request">
+                        <form method="get" action="../newsletter-request">
                             <input type="hidden" name="_token" value="1Ajjdut8OVxEzAkaJ8tzJ6QCitFle3AF9vszjV80" autocomplete="off">                            <input type="email" required name="email" placeholder="Email">
                             <button type="submit" class="btn-sub">Subscribe</button>
                         </form>

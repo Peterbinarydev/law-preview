@@ -294,7 +294,7 @@
                                 </div>
                                 <div class="modal-body book-appointment">
 
-                                    <form action="../../create-appointment" method="POST">
+                                    <form action="../../create-appointment" method="get">
                                         <input type="hidden" name="_token" value="lWjHw532ddub2tzuxi0G1q9DlILyv8Cf1bLMnzTt" autocomplete="off">                                        <div class="form-group">
                                             <label for="">Select Department</label>
                                             <select name="department_id" onchange="loadMobileModallawyer()"
@@ -362,7 +362,7 @@
                     </button>
                 </div>
                 <div class="modal-body book-appointment">
-                    <form action="../../create-appointment" method="POST">
+                    <form action="../../create-appointment" method="get">
                         <input type="hidden" name="_token" value="lWjHw532ddub2tzuxi0G1q9DlILyv8Cf1bLMnzTt" autocomplete="off">                        <div class="form-group">
                             <label for="">Select Department</label>
                             <select name="department_id" onchange="loadlawyer()" class="department-id modal_select2">
@@ -451,7 +451,7 @@
                             <div class="tab-pane fade  show active " id="pills-home"
                                 role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
                                                                                                                                                                         <div class="login-form">
-                                    <form action="../../dashboard/" method="post" id="clientLoginForm" novalidate>
+                                    <form action="../../dashboard/" method="get" id="clientLoginForm" novalidate>
                                         <input type="hidden" name="_token" value="lWjHw532ddub2tzuxi0G1q9DlILyv8Cf1bLMnzTt" autocomplete="off">                                        <div class="row">
                                             <div class="col-12">
                                                 <label for="email">Email</label>
@@ -487,7 +487,7 @@
                             <div class="tab-pane fade "
                                 id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
                                 <div class="login-form">
-                                    <form action="../../lawyer-dashboard/" method="post" id="lawyerLoginForm" novalidate>
+                                    <form action="../../lawyer-dashboard/" method="get" id="lawyerLoginForm" novalidate>
                                         <input type="hidden" name="_token" value="lWjHw532ddub2tzuxi0G1q9DlILyv8Cf1bLMnzTt" autocomplete="off">                                        <div class="row">
                                             <div class="col-12">
                                                 <label for="lawyer_email">Email</label>
@@ -545,7 +545,7 @@
             <div class="row ov_hd">
                 <div class="col-md-12 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="subscribe-form">
-                        <form method="POST" action="../../newsletter-request">
+                        <form method="get" action="../../newsletter-request">
                             <input type="hidden" name="_token" value="lWjHw532ddub2tzuxi0G1q9DlILyv8Cf1bLMnzTt" autocomplete="off">                            <input type="email" required name="email" placeholder="Email">
                             <button type="submit" class="btn-sub">Subscribe</button>
                         </form>

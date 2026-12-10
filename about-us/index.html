@@ -296,7 +296,7 @@
                                 </div>
                                 <div class="modal-body book-appointment">
 
-                                    <form action="../create-appointment" method="POST">
+                                    <form action="../create-appointment" method="get">
                                         <input type="hidden" name="_token" value="rH0pvR8u4eowbKxNHNs7VucGekqHHIibn6j0BxxI" autocomplete="off">                                        <div class="form-group">
                                             <label for="">Select Department</label>
                                             <select name="department_id" onchange="loadMobileModallawyer()"
@@ -364,7 +364,7 @@
                     </button>
                 </div>
                 <div class="modal-body book-appointment">
-                    <form action="../create-appointment" method="POST">
+                    <form action="../create-appointment" method="get">
                         <input type="hidden" name="_token" value="rH0pvR8u4eowbKxNHNs7VucGekqHHIibn6j0BxxI" autocomplete="off">                        <div class="form-group">
                             <label for="">Select Department</label>
                             <select name="department_id" onchange="loadlawyer()" class="department-id modal_select2">
@@ -633,7 +633,7 @@
             <div class="row ov_hd">
                 <div class="col-md-12 wow fadeInUp" data-wow-delay="0.1s">
                     <div class="subscribe-form">
-                        <form method="POST" action="../newsletter-request">
+                        <form method="get" action="../newsletter-request">
                             <input type="hidden" name="_token" value="rH0pvR8u4eowbKxNHNs7VucGekqHHIibn6j0BxxI" autocomplete="off">                            <input type="email" required name="email" placeholder="Email">
                             <button type="submit" class="btn-sub">Subscribe</button>
                         </form>
