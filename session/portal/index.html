@@ -811,69 +811,108 @@
 
 
 <script>
+/* ---- LawMent local account store (demo only: localStorage, no backend) ---- */
+window.LMStore = {
+    KEY: 'lawment_accounts',
+    all: function () {
+        try { return JSON.parse(localStorage.getItem(this.KEY) || '[]'); } catch (e) { return []; }
+    },
+    save: function (list) { localStorage.setItem(this.KEY, JSON.stringify(list)); },
+    find: function (email) {
+        email = (email || '').trim().toLowerCase();
+        return this.all().filter(function (a) { return a.email.toLowerCase() === email; })[0] || null;
+    },
+    add: function (acc) { var l = this.all(); l.push(acc); this.save(l); }
+};
+
+function lmErr(el, msg) {
+    el.textContent = msg;
+    el.style.display = 'block';
+}
+
+/* ---------- CLIENT LOGIN ---------- */
 (function () {
     var form = document.getElementById('clientLoginForm');
     if (!form) return;
     form.addEventListener('submit', function (e) {
         e.preventDefault();
-        var emailEl = form.querySelector('input[name="email"]');
-        var passEl = form.querySelector('input[name="password"]');
-        var email = (emailEl.value || '').trim();
-        var pass = passEl.value || '';
+        var email = (form.querySelector('input[name="email"]').value || '').trim();
+        var pass  = form.querySelector('input[name="password"]').value || '';
         var err = document.getElementById('loginError');
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-            err.textContent = 'Please enter a valid email address.';
-            err.style.display = 'block';
-            return;
-        }
-        if (pass.length < 6) {
-            err.textContent = 'Password must be at least 6 characters.';
-            err.style.display = 'block';
-            return;
-        }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return lmErr(err, 'Please enter a valid email address.');
+        if (!pass) return lmErr(err, 'Please enter your password.');
+
+        var acc = window.LMStore.find(email);
+        if (!acc) return lmErr(err, 'No account found for this email. Please register first.');
+        if (acc.role !== 'client') return lmErr(err, 'This email is registered as a lawyer. Use the Lawyer tab.');
+        if (acc.password !== pass) return lmErr(err, 'Incorrect password.');
+
         err.style.display = 'none';
         try {
             localStorage.setItem('lawment_role', 'client');
-            try { localStorage.removeItem('lawment_lawyer_name'); localStorage.removeItem('lawment_lawyer_email'); } catch (q) {}
-            localStorage.setItem('lawment_client_email', email);
-            var name = email.split('@')[0].replace(/[._-]+/g, ' ');
-            name = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-            localStorage.setItem('lawment_client_name', name);
+            localStorage.removeItem('lawment_lawyer_name');
+            localStorage.removeItem('lawment_lawyer_email');
+            localStorage.setItem('lawment_client_email', acc.email);
+            localStorage.setItem('lawment_client_name', acc.name);
         } catch (x) {}
         window.location.href = '../../dashboard/';
     });
 })();
-</script>
 
-<script>
+/* ---------- LAWYER LOGIN ---------- */
 (function () {
     var form = document.getElementById('lawyerLoginForm');
     if (!form) return;
     form.addEventListener('submit', function (e) {
         e.preventDefault();
         var email = (form.querySelector('input[name="email"]').value || '').trim();
-        var pass = form.querySelector('input[name="password"]').value || '';
+        var pass  = form.querySelector('input[name="password"]').value || '';
         var err = document.getElementById('lawyerLoginError');
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-            err.textContent = 'Please enter a valid email address.';
-            err.style.display = 'block';
-            return;
-        }
-        if (pass.length < 6) {
-            err.textContent = 'Password must be at least 6 characters.';
-            err.style.display = 'block';
-            return;
-        }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return lmErr(err, 'Please enter a valid email address.');
+        if (!pass) return lmErr(err, 'Please enter your password.');
+
+        var acc = window.LMStore.find(email);
+        if (!acc) return lmErr(err, 'No account found for this email. Please register first.');
+        if (acc.role !== 'lawyer') return lmErr(err, 'This email is registered as a client. Use the Client tab.');
+        if (acc.password !== pass) return lmErr(err, 'Incorrect password.');
+
         err.style.display = 'none';
         try {
             localStorage.setItem('lawment_role', 'lawyer');
-            localStorage.setItem('lawment_lawyer_email', email);
-            var name = email.split('@')[0].replace(/[._-]+/g, ' ');
-            name = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
-            localStorage.setItem('lawment_lawyer_name', name);
+            localStorage.setItem('lawment_lawyer_email', acc.email);
+            localStorage.setItem('lawment_lawyer_name', acc.name);
+            localStorage.removeItem('lawment_client_name');
+            localStorage.removeItem('lawment_client_email');
         } catch (x) {}
         window.location.href = '../../lawyer-dashboard/';
     });
+})();
+
+/* ---------- POST-REGISTER: prefill + pick tab ---------- */
+(function () {
+    var q = new URLSearchParams(window.location.search);
+    if (q.get('registered') !== '1') return;
+    var email = q.get('email') || '';
+    var isLawyer = q.get('type') === 'lawyer';
+    if (isLawyer) {
+        var tabBtn = document.getElementById('pills-profile-tab');
+        if (tabBtn) tabBtn.click();
+        var lf = document.getElementById('lawyerLoginForm');
+        if (lf && email) lf.querySelector('input[name="email"]').value = email;
+        var lerr = document.getElementById('lawyerLoginError');
+        if (lerr) { lerr.textContent = 'Account created. Please log in.'; lerr.style.color = '#2e9e5b'; lerr.style.display = 'block'; }
+    } else {
+        var cf = document.getElementById('clientLoginForm');
+        if (cf && email) cf.querySelector('input[name="email"]').value = email;
+        var cerr = document.getElementById('loginError');
+        if (cerr) { cerr.textContent = 'Account created. Please log in.'; cerr.style.color = '#2e9e5b'; cerr.style.display = 'block'; }
+    }
+    if (email) {
+        var focusEl = isLawyer
+            ? document.querySelector('#lawyerLoginForm input[name="password"]')
+            : document.querySelector('#clientLoginForm input[name="password"]');
+        if (focusEl) focusEl.focus();
+    }
 })();
 </script>
 </body>

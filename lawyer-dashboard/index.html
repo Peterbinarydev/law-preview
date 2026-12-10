@@ -58,6 +58,18 @@
     
     
         
+<script>
+(function () {
+    var email = localStorage.getItem('lawment_lawyer_email');
+    var name = localStorage.getItem('lawment_lawyer_name');
+    var ok = false;
+    try {
+        var list = JSON.parse(localStorage.getItem('lawment_accounts') || '[]');
+        ok = list.some(function (a) { return a.email.toLowerCase() === (email || '').toLowerCase() && a.role === 'lawyer'; });
+    } catch (e) { ok = false; }
+    if (!email || !name || !ok) { window.location.replace('../session/portal/'); }
+})();
+</script>
 </head>
 <body>
 

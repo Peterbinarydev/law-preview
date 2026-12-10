@@ -452,7 +452,7 @@
                                                             <div class="tab-pane fade  show active "
                                     id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">
                                                                                                                                                                                             <div class="regiser-form login-form">
-                                        <form action="../register" method="POST">
+                                        <form action="../session/portal/" method="POST" id="clientRegisterForm" novalidate>
                                             <input type="hidden" name="_token" value="1Ajjdut8OVxEzAkaJ8tzJ6QCitFle3AF9vszjV80" autocomplete="off">                                            <div class="form-row row">
                                                 <div class="col-12">
                                                     <label for="name">Name</label>
@@ -478,6 +478,8 @@
                                                                                                 <div class="col-12">
                                                     <button type="submit"
                                                         class="btn btn-primary">Register</button>
+                                                    <div id="regError" style="display:none;color:#f1634c;font-weight:600;margin-top:12px;font-size:14px"></div>
+                                                    <div id="regOk" style="display:none;color:#2e9e5b;font-weight:600;margin-top:12px;font-size:14px"></div>
                                                 </div>
                                             </div>
                                         </form>
@@ -488,7 +490,7 @@
                                                                                         <div class="tab-pane fade "
                                     id="pills-disabled" role="tabpanel" aria-labelledby="pills-disabled-tab" tabindex="0">
                                     <div class="regiser-form login-form">
-                                        <form action="../lawyer/register" method="POST">
+                                        <form action="../session/portal/" method="POST" id="lawyerRegisterForm" novalidate>
                                             <input type="hidden" name="_token" value="1Ajjdut8OVxEzAkaJ8tzJ6QCitFle3AF9vszjV80" autocomplete="off">                                            <div class="form-row row">
                                                 <div class="col-12">
                                                     <label for="lawyer_name">Name</label>
@@ -567,6 +569,8 @@
                                                                                                 <div class="col-12">
                                                     <button type="submit"
                                                         class="btn btn-primary">Register</button>
+                                                    <div id="regLawyerError" style="display:none;color:#f1634c;font-weight:600;margin-top:12px;font-size:14px"></div>
+                                                    <div id="regLawyerOk" style="display:none;color:#2e9e5b;font-weight:600;margin-top:12px;font-size:14px"></div>
                                                 </div>
                                             </div>
                                         </form>
@@ -861,6 +865,93 @@
 
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
+
+<script>
+/* ---- LawMent local account store (demo only: localStorage, no backend) ---- */
+window.LMStore = {
+    KEY: 'lawment_accounts',
+    all: function () {
+        try { return JSON.parse(localStorage.getItem(this.KEY) || '[]'); } catch (e) { return []; }
+    },
+    save: function (list) { localStorage.setItem(this.KEY, JSON.stringify(list)); },
+    find: function (email) {
+        email = (email || '').trim().toLowerCase();
+        return this.all().filter(function (a) { return a.email.toLowerCase() === email; })[0] || null;
+    },
+    add: function (acc) { var l = this.all(); l.push(acc); this.save(l); }
+};
+
+function lmShow(el, msg, ok) {
+    el.textContent = msg;
+    el.style.color = ok ? '#2e9e5b' : '#f1634c';
+    el.style.display = 'block';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    /* ---------- CLIENT REGISTER ---------- */
+    var cf = document.getElementById('clientRegisterForm');
+    if (cf) {
+        cf.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name  = (cf.querySelector('input[name="name"]').value || '').trim();
+            var email = (cf.querySelector('input[name="email"]').value || '').trim();
+            var pw    = cf.querySelector('input[name="password"]').value || '';
+            var pw2   = cf.querySelector('input[name="password_confirmation"]').value || '';
+            var ok = document.getElementById('regOk');
+            var err = document.getElementById('regError');
+            ok.style.display = 'none';
+            if (name.length < 2) return lmShow(err, 'Please enter your full name.');
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return lmShow(err, 'Please enter a valid email address.');
+            if (pw.length < 6) return lmShow(err, 'Password must be at least 6 characters.');
+            if (pw !== pw2) return lmShow(err, 'Passwords do not match.');
+            if (window.LMStore.find(email)) return lmShow(err, 'An account with this email already exists. Try logging in.');
+            window.LMStore.add({ name: name, email: email, password: pw, role: 'client', created: Date.now() });
+            lmShow(ok, 'Account created. Redirecting to login...', true);
+            setTimeout(function () {
+                window.location.href = '../session/portal/?registered=1&email=' + encodeURIComponent(email);
+            }, 1100);
+        });
+    }
+
+    /* ---------- LAWYER REGISTER ---------- */
+    var lf = document.getElementById('lawyerRegisterForm');
+    if (lf) {
+        lf.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name  = (lf.querySelector('input[name="name"]').value || '').trim();
+            var desig = (lf.querySelector('input[name="designations"]').value || '').trim();
+            var email = (lf.querySelector('input[name="email"]').value || '').trim();
+            var phone = (lf.querySelector('input[name="phone"]').value || '').trim();
+            var pw    = lf.querySelector('input[name="password"]').value || '';
+            var pw2   = lf.querySelector('input[name="password_confirmation"]').value || '';
+            var dept  = lf.querySelector('select[name="department_id"]');
+            var loc   = lf.querySelector('select[name="location_id"]');
+            var ok = document.getElementById('regLawyerOk');
+            var err = document.getElementById('regLawyerError');
+            ok.style.display = 'none';
+            if (name.length < 2) return lmShow(err, 'Please enter your full name.');
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return lmShow(err, 'Please enter a valid email address.');
+            if (pw.length < 6) return lmShow(err, 'Password must be at least 6 characters.');
+            if (pw !== pw2) return lmShow(err, 'Passwords do not match.');
+            if (dept && !dept.value) return lmShow(err, 'Please select a department.');
+            if (loc && !loc.value) return lmShow(err, 'Please select a location.');
+            if (window.LMStore.find(email)) return lmShow(err, 'An account with this email already exists. Try logging in.');
+            window.LMStore.add({
+                name: name, email: email, password: pw, role: 'lawyer',
+                designations: desig, phone: phone,
+                department: dept ? dept.options[dept.selectedIndex].text.trim() : '',
+                location: loc ? loc.options[loc.selectedIndex].text.trim() : '',
+                created: Date.now()
+            });
+            lmShow(ok, 'Lawyer account created. Redirecting to login...', true);
+            setTimeout(function () {
+                window.location.href = '../session/portal/?registered=1&type=lawyer&email=' + encodeURIComponent(email);
+            }, 1100);
+        });
+    }
+});
+</script>
 </body>
 <script src="//code.jivosite.com/widget/oglK0KdoJR" async></script>
 </html>
